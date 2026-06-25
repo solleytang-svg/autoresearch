@@ -19,6 +19,9 @@ python train.py \
   --batch 64 --steps-per-epoch 50 --epochs 20 --warmup 400 \
   --artifacts ../.openresearch/artifacts
 
-# move EVAL.md to repo root (train.py writes it to cwd = transformer_min/)
+# EVAL.md is written by train.py to cwd (transformer_min/). Copy it to the repo
+# root (the comparable result file) AND into .openresearch/artifacts/ so it is
+# synced to storage and readable via `orx artifact <runId> EVAL.md`.
+cp -f EVAL.md ../.openresearch/artifacts/EVAL.md
 mv -f EVAL.md ../EVAL.md
-echo "== Done. EVAL.md written to repo root. =="
+echo "== Done. EVAL.md written to repo root and artifacts. =="
